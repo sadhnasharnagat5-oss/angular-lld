@@ -22,7 +22,7 @@ export class FolderCreateComponent implements OnInit {
     }
 
     if (this.expandedIds.has(node.id)) {
-      this.expandedIds.delete(node.id); // Collapse if already open
+      this.expandedIds.delete(node.id);
     } else {
       this.expandedIds.add(node.id); // Expand while keeping others open
     }
