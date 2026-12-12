@@ -1,0 +1,19 @@
+<div class="container">
+    <ng-container *ngFor="let node of nodeData">
+        <div class="folder">
+            <button (click)="onSelectedFolder(node)">+</button>
+            <span [class.active]="isExpanded(node.id)">
+                <i class="fa-solid fa-folder"></i>
+                {{node.name}}
+                <button *ngIf="node.isFolder" (click)="addFolder(node)">+</button>
+                <button *ngIf="node.isFolder" (click)="deleteFolder(node)">-</button>
+            </span>
+        </div>
+
+        <div class="innerFolder" *ngIf="isExpanded(node.id) && node.children.length > 0">
+            <app-folder-create [nodeData]="node.children" (updateData)="update($event)">
+            </app-folder-create>
+        </div>
+
+    </ng-container>
+</div>

@@ -4,12 +4,26 @@ import { HttpClientModule } from '@angular/common/http';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { ParentComponent } from 'src/components/parent/parent.component';
-import { ChangeDetectionComponent } from 'src/components/change-detection/change-detection.component';
+
+import { SerachComponent } from './components/file-explore/file-folder/serach/serach.component';
+import { ReactiveFormsModule } from '@angular/forms';
+import { FileFolderComponent } from './components/file-explore/file-folder/file-folder.component';
+import { FolderCreateComponent } from './components/file-explore/file-folder/folder-create/folder-create.component';
 
 @NgModule({
-  declarations: [AppComponent, ParentComponent, ChangeDetectionComponent],
-  imports: [BrowserModule, AppRoutingModule, HttpClientModule],
+  declarations: [
+    AppComponent,
+
+    SerachComponent,
+    FileFolderComponent,
+    FolderCreateComponent,
+  ],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    HttpClientModule,
+    ReactiveFormsModule,
+  ],
   providers: [],
   bootstrap: [AppComponent],
 })

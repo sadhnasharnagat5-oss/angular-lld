@@ -1,0 +1,63 @@
+.container {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    color: #1e293b;
+    user-select: none;
+}
+
+/* 1. Indentation & Vertical Tree Line for Nested Levels */
+:host ::ng-deep app-folder-create .container {
+    margin-left: 14px;
+    padding-left: 16px;
+    border-left: 1px solid #cbd5e1;
+    position: relative;
+}
+
+/* 2. Folder/File Row */
+.folder {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px;
+    margin: 2px 0;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.folder:hover {
+    background-color: #f1f5f9;
+}
+
+/* 3. Horizontal Branch Connector Line for Nested Items */
+:host ::ng-deep app-folder-create .folder::before {
+    content: '';
+    position: absolute;
+    left: -16px;
+    top: 50%;
+    width: 12px;
+    height: 1px;
+    background-color: #cbd5e1;
+}
+
+/* 4. Default File Icon (for items without children) */
+.folder span::before {
+    content: '📄';
+    margin-right: 8px;
+    font-size: 14px;
+}
+
+/* 5. Folder Icon (automatically applied when followed by <app-folder-create>) */
+.folder:has(+ app-folder-create) span::before {
+    content: '📁';
+}
+
+.folder:has(+ app-folder-create) span {
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.innerFolder {
+    padding: 10px
+}
