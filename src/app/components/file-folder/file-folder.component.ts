@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { file_structure } from '../../../models/file-structue.model';
-import { NodeData } from '../../../models/node.model';
+import { file_structure } from '../../models/file-structue.model';
+import { NodeData } from '../../models/node.model';
 @Component({
   selector: 'app-file-folder',
   templateUrl: './file-folder.component.html',

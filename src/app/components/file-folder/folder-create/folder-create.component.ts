@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { NodeData } from '../../../../models/node.model';
+import { NodeData } from '../../../models/node.model';
 
 @Component({
   selector: 'app-folder-create',
