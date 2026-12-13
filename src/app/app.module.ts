@@ -9,6 +9,7 @@ import { SerachComponent } from './components/serach/serach.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { FileFolderComponent } from './components/file-explore/file-folder/file-folder.component';
 import { FolderCreateComponent } from './components/file-explore/file-folder/folder-create/folder-create.component';
+import { DynamicFormComponent } from './components/dynamic-form/dynamic-form.component';
 
 @NgModule({
   declarations: [
@@ -17,6 +18,7 @@ import { FolderCreateComponent } from './components/file-explore/file-folder/fol
     SerachComponent,
     FileFolderComponent,
     FolderCreateComponent,
+    DynamicFormComponent,
   ],
   imports: [
     BrowserModule,

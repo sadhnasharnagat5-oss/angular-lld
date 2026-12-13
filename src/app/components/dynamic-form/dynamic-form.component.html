@@ -1,0 +1,43 @@
+<div class="form-container">
+    <h2>CSS-Ordered Dynamic Form</h2>
+    <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()">
+        <ng-container *ngFor="let field of schema">
+            <div [style.order]="field.order">
+                <div *ngIf="field.type==='group';else formfield"
+                    [formGroup]="asFormGroup(registrationForm.controls[field.key])">
+                    <h1>{{field.label}}</h1>
+                    <div *ngFor="let child of field.children" class="child-field-wrapper" [style.order]="child.order">
+                        <label [for]="child.key">
+                            {{ child.label }} <span *ngIf="child.required" style="color: red;">*</span>
+                        </label>
+                        <input [id]="child.key" [type]="child.type" [placeholder]="child.placeholder || ''"
+                            [formControlName]="child.key" class="form-input" />
+                    </div>
+
+
+                </div>
+                <ng-template #formfield>
+                    <div [style.order]="field.order"
+                        *ngIf="(field.type!=='button')&& (field.type!=='submit');else buttonField">
+                        <label [for]="field.key">
+                            {{ field.label }} <span *ngIf="field.required" style="color: red;">*</span>
+                        </label>
+                        <input [id]="field.key" [type]="field.type" [placeholder]="field.placeholder || ''"
+                            [formControlName]="field.key" class="form-input" />
+                    </div>
+                </ng-template>
+                <ng-template #buttonField>
+                    <div style="display: inline-flex;">
+                        <button [type]="field.type" (click)="onDynamicButtonClick(field.key)">{{field.key}}</button>
+                    </div>
+
+                </ng-template>
+
+            </div>
+
+        </ng-container>
+    </form>
+
+
+
+</div>
