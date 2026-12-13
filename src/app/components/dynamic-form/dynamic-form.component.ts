@@ -1,6 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { REGISTRATION_FORM_SCHEMA } from '../../models/dynamic-form-data';
-import { DynamicForm } from '../../models/dynamicform';
+import { DynamicForm, SubmitButton } from '../../models/dynamicform';
 import {
   AbstractControl,
   FormBuilder,
@@ -31,8 +31,18 @@ export class DynamicFormComponent implements OnInit {
       if (field.type == 'group' && field.children) {
         group[field.key] = this.buildFormDynamic(field.children);
       } else {
-        const validators = field.required ? [Validators.required] : [];
-        group[field.key] = this.fb.control(field.value || '', validators);
+        const validators = field.required
+          ? [
+              field.type === 'checkbox'
+                ? Validators.requiredTrue
+                : Validators.required,
+            ]
+          : [];
+        const initialValue =
+          field.type === 'checkbox'
+            ? Boolean(field.value)
+            : (field.value ?? '');
+        group[field.key] = this.fb.control(initialValue, validators);
       }
     });
     console.log(group);
@@ -42,8 +52,16 @@ export class DynamicFormComponent implements OnInit {
   asFormGroup(control: AbstractControl) {
     return control as FormGroup;
   }
+
   onDynamicButtonClick(value: any) {
-    console.log(value);
+    console.log(this.registrationForm);
+    if (value == SubmitButton.SUBMIT) {
+      if (this.registrationForm.valid) {
+        console.log('form submit', this.registrationForm);
+      }
+    } else {
+      console.log('form reset');
+    }
   }
   onSubmit() {
     console.log('submit');

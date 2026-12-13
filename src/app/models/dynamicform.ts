@@ -16,3 +16,7 @@ export interface DynamicForm {
   actionName?: string;
   children?: DynamicForm[];
 }
+export const SubmitButton = {
+  SUBMIT: 'submitform',
+  RESET: 'reset',
+};

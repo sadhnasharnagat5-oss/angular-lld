@@ -1,6 +1,6 @@
 <div class="form-container">
     <h2>CSS-Ordered Dynamic Form</h2>
-    <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()">
+    <form [formGroup]="registrationForm">
         <ng-container *ngFor="let field of schema">
             <div [style.order]="field.order">
                 <div *ngIf="field.type==='group';else formfield"
@@ -19,11 +19,20 @@
                 <ng-template #formfield>
                     <div [style.order]="field.order"
                         *ngIf="(field.type!=='button')&& (field.type!=='submit');else buttonField">
-                        <label [for]="field.key">
-                            {{ field.label }} <span *ngIf="field.required" style="color: red;">*</span>
-                        </label>
-                        <input [id]="field.key" [type]="field.type" [placeholder]="field.placeholder || ''"
-                            [formControlName]="field.key" class="form-input" />
+                        <ng-container *ngIf="field.type === 'checkbox'; else defaultInput">
+                            <label [for]="field.key">
+                                <input [id]="field.key" type="checkbox" [formControlName]="field.key" />
+                                {{ field.label }} <span *ngIf="field.required" style="color: red;">*</span>
+                            </label>
+                        </ng-container>
+
+                        <ng-template #defaultInput>
+                            <label [for]="field.key">
+                                {{ field.label }} <span *ngIf="field.required" style="color: red;">*</span>
+                            </label>
+                            <input [id]="field.key" [type]="field.type" [placeholder]="field.placeholder || ''"
+                                [formControlName]="field.key" class="form-input" />
+                        </ng-template>
                     </div>
                 </ng-template>
                 <ng-template #buttonField>
@@ -41,3 +50,4 @@
 
 
 </div>
+<pre>{{ registrationForm.value | json }}</pre>
