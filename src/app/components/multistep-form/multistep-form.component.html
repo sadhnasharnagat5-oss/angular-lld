@@ -1,1 +1,48 @@
-<p>multistep-form works!</p>
+<div class="progress-bar">Step {{ currentStep }} of {{ totalSteps }}</div>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div formGroupName="personDetail" *ngIf="currentStep==1">
+        <label for="fName"> first Name
+            <input type="text" formControlName="fName" />
+        </label>
+        <label for="lName"> Last Name
+            <input type="text" formControlName="lName" />
+        </label>
+
+
+
+    </div>
+    <div formGroupName="contactDetail" *ngIf="currentStep==2">
+        <label for="mob"> Mob
+            <input type="text" formControlName="mob" />
+        </label>
+        <label for="lName">Email
+            <input type="text" formControlName="email" />
+        </label>
+    </div>
+    <div formGroupName="otherDetail" *ngIf="currentStep==3">
+        <label for="profession"> profession
+            <input type="text" formControlName="profession" />
+        </label>
+        <label for="social">social
+            <input type="text" formControlName="social" />
+        </label>
+        <label *ngFor="let field of dynamicField">{{field.label}}
+            <input type="text" [formControlName]="field.key" />
+        </label>
+        <div formArrayName="additionalDetails">
+            <ng-container *ngFor="let control of additionalDetails.controls; let i = index">
+                <label [for]="'detail_' + i">
+                    Additional Detail {{ i + 1 }}
+                    <input [id]="'detail_' + i" type="text" [formControlName]="i" />
+                </label>
+            </ng-container>
+        </div>
+        <button type="button" (click)="additionalClick()"> Add details</button>
+        <button type="button" (click)="addField()"> Add Skills</button>
+    </div>
+    <button type="button" (click)="backClick(currentStep)" *ngIf="currentStep>1">Back</button>
+    <button type="button" (click)="nextClick(currentStep)" *ngIf="currentStep<totalSteps">Next</button>
+    <button type="submit" *ngIf="currentStep===totalSteps">Submit</button>
+</form>
+<pre>{{ form.value | json }}</pre>
