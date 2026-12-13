@@ -1,0 +1,173 @@
+:host {
+    display: block;
+    max-width: 640px;
+    margin: 2rem auto;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #1f2937;
+}
+
+/* Main Card Container */
+.form-container {
+    background-color: #ffffff;
+    padding: 2rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.form-container>h2 {
+    margin: 0 0 1.5rem 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #0f172a;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* Form as Flex Container (Enables [style.order]="field.order") */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+}
+
+/* Nested FormGroup Section (Enables [style.order]="child.order") */
+div[ng-reflect-form-group],
+form>div>div:has(> h1) {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.25rem;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+/* Group Section Title (Pinning order: -1 keeps h1 above ordered children) */
+div>h1 {
+    order: -1;
+    margin: 0 0 0.25rem 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #334155;
+    text-transform: capitalize;
+}
+
+/* Standard & Child Field Rows (Inline Label + Input) */
+.child-field-wrapper,
+form>div>div:has(> .form-input) {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+/* Labels */
+label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #374151;
+    text-transform: capitalize;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+/* Checkbox Row Alignment */
+label:has(> input[type="checkbox"]) {
+    cursor: pointer;
+    gap: 0.6rem;
+    padding: 0.25rem 0;
+}
+
+input[type="checkbox"] {
+    width: 1.05rem;
+    height: 1.05rem;
+    accent-color: #2563eb;
+    cursor: pointer;
+}
+
+/* Text, Email, Number, Password Inputs */
+.form-input {
+    flex: 1;
+    max-width: 68%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    color: #0f172a;
+    background-color: #ffffff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.form-input.ng-invalid.ng-touched {
+    border-color: #dc2626;
+}
+
+/* Dynamic Buttons (button & submit) */
+button {
+    padding: 0.6rem 1.25rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-transform: capitalize;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+button[type="button"] {
+    background-color: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+}
+
+button[type="button"]:hover {
+    background-color: #e2e8f0;
+}
+
+button[type="submit"] {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+button[type="submit"]:hover {
+    background-color: #1d4ed8;
+}
+
+/* JSON Debug Output */
+pre {
+    background-color: #1e293b;
+    color: #f8fafc;
+    padding: 1rem 1.25rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    overflow-x: auto;
+    margin-top: 1.5rem;
+}
+
+/* Responsive Stacking on Mobile */
+@media (max-width: 480px) {
+
+    .child-field-wrapper,
+    form>div>div:has(> .form-input) {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.4rem;
+    }
+
+    .form-input {
+        max-width: 100%;
+    }
+}

@@ -1,0 +1,139 @@
+:host {
+    display: block;
+    max-width: 500px;
+    margin: 2rem auto;
+    font-family: system-ui, -apple-system, sans-serif;
+    color: #1f2937;
+}
+
+/* Progress Bar Header */
+.progress-bar {
+    background-color: #f3f4f6;
+    color: #374151;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.85rem 1.25rem;
+    border-radius: 8px 8px 0 0;
+    border: 1px solid #e5e7eb;
+    border-bottom: none;
+    text-align: center;
+}
+
+/* Main Form Card */
+form {
+    background: #ffffff;
+    padding: 1.75rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+/* Step Containers */
+div[formGroupName] {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    margin-bottom: 1.5rem;
+}
+
+div[formArrayName="additionalDetails"] {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px dashed #d1d5db;
+}
+
+/* Labels & Inputs */
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+    text-transform: capitalize;
+}
+
+input[type="text"] {
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    color: #111827;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Validation State (Optional styling if you add Validators) */
+input.ng-invalid.ng-touched {
+    border-color: #dc2626;
+}
+
+/* Buttons Base */
+button {
+    padding: 0.65rem 1.25rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.2s, opacity 0.2s;
+}
+
+/* Secondary Action Buttons ("Add details", "Add Skills") */
+div[formGroupName="otherDetail"]>button[type="button"] {
+    background-color: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    align-self: flex-start;
+}
+
+div[formGroupName="otherDetail"]>button[type="button"]:hover {
+    background-color: #dbeafe;
+}
+
+/* Navigation Buttons (Back, Next, Submit) */
+form>button {
+    margin-right: 0.75rem;
+}
+
+/* Back Button (First button outside step divs) */
+form>button[type="button"]:first-of-type {
+    background-color: #f3f4f6;
+    color: #374151;
+    border: 1px solid #d1d5db;
+}
+
+form>button[type="button"]:first-of-type:hover {
+    background-color: #e5e7eb;
+}
+
+/* Next & Submit Buttons */
+form>button[type="button"]:last-of-type,
+form>button[type="submit"] {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+form>button[type="button"]:last-of-type:hover,
+form>button[type="submit"]:hover {
+    background-color: #1d4ed8;
+}
+
+/* JSON Debug Output */
+pre {
+    background-color: #1e293b;
+    color: #e2e8f0;
+    padding: 1rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    overflow-x: auto;
+    margin-top: 1.5rem;
+}
