@@ -17,7 +17,37 @@
 
                 </div>
                 <ng-template #formfield>
-                    <div [style.order]="field.order"
+                    <ng-container [ngSwitch]="field.type">
+                        <ng-container *ngSwitchCase="'checkbox'">
+                            <label [for]="field.key">
+                                <input [id]="field.key" type="checkbox" [formControlName]="field.key" />
+                                {{ field.label }} <span *ngIf="field.required" style="color: red;">*</span>
+                            </label>
+                        </ng-container>
+
+                        <ng-container *ngSwitchCase="'button'">
+                            <div style="display: inline-flex;">
+                                <button [type]="field.type"
+                                    (click)="onDynamicButtonClick(field.key)">{{field.key}}</button>
+                            </div>
+                        </ng-container>
+                        <ng-container *ngSwitchCase="'submit'">
+                            <div style="display: inline-flex;">
+                                <button [type]="field.type"
+                                    (click)="onDynamicButtonClick(field.key)">{{field.key}}</button>
+                            </div>
+                        </ng-container>
+                        <ng-container *ngSwitchDefault>
+                            <label [for]="field.key">
+                                {{ field.label }} <span *ngIf="field.required" style="color: red;">*</span>
+                            </label>
+                            <input [id]="field.key" [type]="field.type" [placeholder]="field.placeholder || ''"
+                                [formControlName]="field.key" class="form-input" />
+
+                        </ng-container>
+
+                    </ng-container>
+                    <!-- <div [style.order]="field.order"
                         *ngIf="(field.type!=='button')&& (field.type!=='submit');else buttonField">
                         <ng-container *ngIf="field.type === 'checkbox'; else defaultInput">
                             <label [for]="field.key">
@@ -33,7 +63,7 @@
                             <input [id]="field.key" [type]="field.type" [placeholder]="field.placeholder || ''"
                                 [formControlName]="field.key" class="form-input" />
                         </ng-template>
-                    </div>
+                    </div> -->
                 </ng-template>
                 <ng-template #buttonField>
                     <div style="display: inline-flex;">
